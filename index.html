@@ -23,6 +23,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--body);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
@@ -33,8 +34,8 @@ h2{font-size:30px;margin-bottom:6px}
 .wrap{max-width:1240px;margin:0 auto}
 .tag{display:inline-block;font-size:13px;font-weight:500;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 10px;margin-bottom:12px}
 .lede{margin:10px 0 0;max-width:62ch}
-.main{display:grid;gap:16px;grid-template-areas:"plan" "bar" "ctrl"}
-@media(min-width:900px){.main{grid-template-columns:330px minmax(0,1fr);grid-template-areas:"ctrl plan" "ctrl bar" "ctrl ." ;grid-template-rows:auto auto 1fr;align-items:start}}
+.main{display:grid;gap:16px;grid-template-areas:"plan" "bar" "acts" "ctrl"}
+@media(min-width:900px){.main{grid-template-columns:330px minmax(0,1fr);grid-template-areas:"ctrl plan" "ctrl bar" "ctrl acts" "ctrl .";grid-template-rows:auto auto auto 1fr;align-items:start}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
 .ctrl{grid-area:ctrl}.planc{grid-area:plan;padding:10px}
 .fig{position:relative;width:100%}
@@ -122,6 +123,44 @@ tr.flash td{animation:fl 2.2s ease-out}
 .foot{font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
 svg text{font-family:"DM Sans",system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.stack div,.pill{transition:none}tr.flash td{animation:none;background:var(--flash)}}
+.acts{grid-area:acts;display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.btn{font:inherit;font-size:15px;font-weight:500;border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.acts .btn{flex:1 1 auto}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sharebox{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.sharebox input{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#print{display:none}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#fff}
+ html,body{background:#fff!important;margin:0}
+ body>*:not(#print){display:none!important}
+ #print{display:block;color:#1E1C19;font:9pt/1.35 "DM Sans",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print h1{font-size:20pt;margin:0}
+ #print h2{font-size:12pt;margin:0 0 1.5mm;color:#1E1C19}
+ #print .ph{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;border-bottom:.4mm solid #1E1C19;padding-bottom:2mm}
+ #print .pin{margin:2mm 0 3mm;color:#5C554B}
+ #print .pg{display:grid;grid-template-columns:86mm minmax(0,1fr);gap:6mm}
+ #pPlan svg{display:block;width:100%;height:auto;max-height:112mm}
+ #print .prng{font-family:"Cormorant Garamond",Georgia,serif;font-size:19pt;font-weight:600;line-height:1.1;margin:2mm 0 .5mm;font-variant-numeric:lining-nums}
+ #print .ptot{color:#5C554B;margin-bottom:3mm}
+ #print ul{list-style:none;margin:0;padding:0}
+ #pChk li{padding:.8mm 0;border-bottom:.2mm solid #D9D0C1}
+ #pChk li span{color:#5C554B}
+ #pBoq{width:100%;border-collapse:collapse;font-size:8pt;margin-bottom:3mm}
+ #pBoq th,#pBoq td{padding:.55mm 1mm;border-bottom:.2mm solid #D9D0C1;text-align:left;vertical-align:top;line-height:1.25}
+ #pBoq th{border-bottom:.3mm solid #1E1C19;font-weight:600;color:#1E1C19;font-size:8pt}
+ #pBoq .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ #pBoq tr.g td{font-weight:600;background:#EAE3D6;padding-top:.4mm;padding-bottom:.4mm}
+ #pBoq tfoot td{font-weight:600;border-bottom:0;border-top:.3mm solid #1E1C19}
+ #print .pf{display:grid;grid-template-columns:38mm minmax(0,1fr);gap:3mm;align-items:start}
+ #pImg{width:38mm;height:25.5mm;object-fit:cover;border-radius:1mm;display:block}
+ #pFin li{padding:.3mm 0;font-size:8pt}
+ #print .pfoot{margin-top:3mm;padding-top:1.5mm;border-top:.2mm solid #D9D0C1;font-size:8pt;color:#5C554B;overflow-wrap:anywhere}
+ #print .pcap{font-size:8pt;color:#5C554B;margin-top:1mm}
+}
 </style>
 </head>
 <body>
@@ -149,6 +188,8 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;paint-order:stroke;stroke:va
   </div>
   <div class="card planc"><div class="fig" id="fig"></div><p class="plannote" id="planNote"></p></div>
   <div class="bar" aria-live="polite"><b id="barTot"></b><span id="barSeats"></span><span id="barOcc"></span><span id="barFlags"></span></div>
+  <div class="acts"><button type="button" class="btn pri" id="shareB">Share this scenario</button><button type="button" class="btn" id="pdfB">Download summary (PDF)</button>
+    <div class="sharebox" id="shareBox" hidden><label for="shareUrl">Copy this link to share the scenario:</label><input id="shareUrl" readonly></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -189,6 +230,18 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;paint-order:stroke;stroke:va
   <p class="foot">Sample rates and rules for illustration only. With Maven’s past BOQs and supplier prices, these become real numbers.</p>
 </div></section>
 <div class="pill" id="pill" role="status"></div>
+<section id="print">
+  <div class="ph"><h1>Café fit-out estimate: concept</h1><span id="pDate"></span></div>
+  <p class="pin" id="pIn"></p>
+  <div class="pg">
+    <div><div id="pPlan"></div><div class="prng" id="pRng"></div><div class="ptot" id="pTot"></div><h2>Pre-check</h2><ul id="pChk"></ul>
+      <p class="pcap">Illustrative rules based on common NFPA 101 practice, to be verified against Qatar Civil Defence requirements.</p></div>
+    <div><h2>Bill of quantities (QAR, sample rates)</h2><table id="pBoq"></table>
+      <h2>Selected finishes</h2><div class="pf"><img id="pImg" alt="" width="1100" height="738"><ul id="pFin"></ul></div>
+      <p class="pcap">Style image: AI concept from a photo of Maven’s C Brew Cafe. Illustration only.</p></div>
+  </div>
+  <p class="pfoot">Sample rates and rules for illustration only. Scenario link: <span id="pUrl"></span></p>
+</section>
 
 <script>
 {
@@ -244,6 +297,30 @@ const OPT={
 const st={area:120,front:10,seats:null,style:'arabic',finish:'mid',kitchen:'light',pick:{}};
 const resetPicks=()=>{st.pick={};for(const [e] of ELS)st.pick[e]=0};resetPicks();
 let flashId=null,prevTot=null;
+function readURL(){
+  try{
+    const q=new URLSearchParams(location.search);
+    const num=(k,lo,hi,step)=>{const v=q.get(k);if(v==null||!/^\s*-?\d+(\.\d+)?\s*$/.test(v))return null;return clamp(Math.round(Number(v)/step)*step,lo,hi)};
+    const one=(k,list)=>{const v=q.get(k);return list.some(o=>o[0]===v)?v:null};
+    const a=num('a',50,300,5);if(a!=null)st.area=a;
+    const f=num('f',6,20,.5);if(f!=null)st.front=f;
+    const se=num('s',4,200,1);if(se!=null)st.seats=se;
+    st.style=one('st',STYLES)||st.style;st.finish=one('fl',FIN)||st.finish;st.kitchen=one('k',KIT)||st.kitchen;
+    resetPicks();
+    for(const part of (q.get('fin')||'').split(',')){const [e,i]=part.split(':');
+      if(ELS.some(x=>x[0]===e)&&/^\d+$/.test(i||'')&&+i<OPT[st.style][e].length)st.pick[e]=+i}
+  }catch(e){}
+}
+readURL();
+function qstr(){
+  const p=[['a',st.area],['f',st.front]];if(st.seats!=null)p.push(['s',st.seats]);
+  p.push(['st',st.style],['fl',st.finish],['k',st.kitchen],['fin',ELS.map(([e])=>e+':'+st.pick[e]).join(',')]);
+  return p.map(([k,v])=>k+'='+encodeURIComponent(v).replace(/%3A/g,':').replace(/%2C/g,',')).join('&');
+}
+const scenURL=()=>location.href.split(/[?#]/)[0]+'?'+qstr();
+let urlT;
+function schedURL(){clearTimeout(urlT);urlT=setTimeout(()=>{try{history.replaceState(history.state,'',scenURL())}catch(e){}},300)}
+function toast(msg){const p=$('pill');p.textContent=msg;p.classList.add('show');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('show'),2600)}
 
 function seg(id,opts,key){
   $(id).innerHTML=opts.map(([v,t])=>`<input type="radio" name="${id}" id="${id}-${v}" value="${v}"${st[key]===v?' checked':''}><label for="${id}-${v}">${t}</label>`).join('');
@@ -343,6 +420,7 @@ function update(){
   const af=$('front');af.max=String(Math.min(20,Math.floor(st.area/5*2)/2));
   st.front=clamp(st.front,6,+af.max);af.value=st.front;
   R=calc();B=boq(R);const {g}=R;
+  $('area').value=st.area;
   $('areaO').textContent=st.area+' m²';$('frontO').textContent=st.front.toFixed(1)+' m';
   $('depthH').textContent=`Depth ${g.D.toFixed(1)} m (area ÷ frontage). Max frontage ${(+af.max).toFixed(1)} m keeps depth at 5 m or more.`;
   $('seats').value=R.M;$('seatsO').textContent=R.M;
@@ -351,13 +429,15 @@ function update(){
   const pn=[`<b>Front of house ${g.foh.toFixed(0)} m², fits ${R.seats} of ${R.M} seats</b>`];
   $('planNote').innerHTML=pn.concat(R.notes).join('. ').replace(/\.\./g,'.')+(R.notes.length?'':'.');
   drawPlan();board();budget();checks();
+  try{printSheet()}catch(e){}
+  schedURL();
 }
 
 const fig=$('fig');let lastW=0;
-function drawPlan(){
-  const {g,L,placed,two}=R,cw=fig.clientWidth||340;lastW=cw;
-  const pl=46,pr=14,pt=44,pb=64;
-  const maxH=Math.min(cw>=600?640:500,Math.max(320,innerHeight*(cw>=600?.74:.58)));
+function drawPlan(){const cw=fig.clientWidth||340;lastW=cw;fig.innerHTML=planSVG(cw,Math.min(cw>=600?640:500,Math.max(320,innerHeight*(cw>=600?.74:.58))),'hatch')}
+function planSVG(cw,maxH,pid){
+  const {g,L,placed,two}=R;
+  const pl=46,pr=14,pt=54,pb=64;
   const s=Math.min((cw-pl-pr)/g.W,(maxH-pt-pb)/g.D);
   const ox=pl+(cw-pl-pr-g.W*s)/2,H=pt+pb+g.D*s;
   const X=x=>ox+x*s,Y=y=>pt+(g.D-y)*s,f=v=>v.toFixed(1);
@@ -367,10 +447,10 @@ function drawPlan(){
   const arc=(hx,hy,ax,ay,bx,by2,r,sw)=>`<path d="M${f(X(ax))} ${f(Y(ay))} A${f(r*s)} ${f(r*s)} 0 0 ${sw} ${f(X(bx))} ${f(Y(by2))}" stroke="var(--acc)" fill="none" stroke-width="1" stroke-dasharray="3 3"/>`+ln(hx,hy,ax,ay,'stroke="var(--ink)" stroke-width="1.6"');
   const W=g.W,D=g.D,by=g.by,acc='stroke="var(--acc)" fill="none"',ink='stroke="var(--ink)"',pw=`${ink} stroke-width="2"`;
   const cx0=g.wcW,cx1=g.wcW+g.corW;
-  let o=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--line)" stroke-width="1.4"/></pattern></defs>`;
+  let o=`<defs><pattern id="${pid}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--line)" stroke-width="1.4"/></pattern></defs>`;
   o+=rect(0,0,W,D,'fill="var(--card)"');
   // rear strip: WC + store | corridor | back of house
-  o+=rect(cx1,by,W-cx1,g.rearD,'fill="url(#hatch)"');
+  o+=rect(cx1,by,W-cx1,g.rearD,`fill="url(#${pid})"`);
   o+=rect(0,by,g.wcW,g.rearD,'fill="var(--soft)"');
   o+=ln(0,by,cx0+.1,by,pw)+ln(cx1-.1,by,W-1.5,by,pw)+ln(W-.6,by,W,by,pw);
   o+=ln(cx0,by,cx0,D-g.wcD+.3,pw)+ln(cx0,D-g.wcD+1.1,cx0,D,pw);
@@ -429,7 +509,7 @@ function drawPlan(){
   if(ex<X(W)-80)o+=tx(X(W),ey+20,'Shopfront','text-anchor="end" font-size="12" fill="var(--body)"');
   const sb=[1,2,5,10].find(m=>m*s>=50)||10,sx=8;
   o+=`<rect x="${sx}" y="8" width="${f(sb*s/2)}" height="5" fill="var(--ink)"/><rect x="${f(sx+sb*s/2)}" y="8" width="${f(sb*s/2)}" height="5" fill="none" stroke="var(--ink)" stroke-width="1"/>`+tx(sx,26,'0','font-size="12" fill="var(--body)"')+tx(sx+sb*s,26,sb+' m','text-anchor="middle" font-size="12" fill="var(--body)"');
-  fig.innerHTML=`<svg width="${cw}" height="${f(H)}" viewBox="0 0 ${cw} ${f(H)}" role="img" aria-label="Floor plan, ${W.toFixed(1)} by ${D.toFixed(1)} metres, ${R.seats} seats">${o}</svg>`;
+  return `<svg width="${cw}" height="${f(H)}" viewBox="0 0 ${cw} ${f(H)}" role="img" aria-label="Floor plan, ${W.toFixed(1)} by ${D.toFixed(1)} metres, ${R.seats} seats">${o}</svg>`;
 }
 
 function board(){
@@ -449,7 +529,7 @@ $('board').addEventListener('click',e=>{
   const d=B.tot-before,o=OPT[st.style][el][i];
   const msg=`${ELS.find(x=>x[0]===el)[1]}: ${o[0]}. Total ${qar(B.tot)} (${d>=0?'+':'−'}${nf(Math.abs(d))})`;
   $('delta').textContent='Last change: '+msg;
-  const p=$('pill');p.textContent=msg;p.classList.add('show');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('show'),2600);
+  toast(msg);
   const fb=$('board').querySelector(`.opt[data-e="${el}"][data-i="${i}"]`);if(fb)fb.focus({preventScroll:true});
 });
 
@@ -493,6 +573,7 @@ function checks(){
   C.push(travel>30?['check','Check travel distance',`Farthest point (circled on the plan) to the ${to}: about ${travel.toFixed(1)} m, over 30 m.`]:['ok','Travel distance',`Farthest point (circled on the plan) to the ${to}: about ${travel.toFixed(1)} m, within 30 m.`]);
   C.push(st.kitchen==='full'?['req','Kitchen exhaust hood and grease trap needed','Full kitchen with cooking.']:st.kitchen==='light'?['check','Check exhaust requirements','Light kitchen: depends on the cooking equipment.']:['ok','No hood expected','Coffee bar only. Confirm the equipment list with the landlord.']);
   C.push(['check','Accessible WC: confirm with mall landlord','Shared mall facilities may cover it.']);
+  R.flags=C;
   $('checks').innerHTML=C.map(([s,t,d])=>`<li><span class="ic ${s}">${ICON[s]}</span><div><span class="st ${s}">${WORD[s]}</span><span class="t">${t}</span><span class="d">${d}</span></div></li>`).join('');
   const nfl=C.filter(c=>c[0]!=='ok').length;
   $('barSeats').textContent=`${seats} of ${M} seats`;$('barOcc').textContent=`${occ} occupants`;$('barFlags').textContent=nfl+(nfl===1?' flag':' flags');
@@ -502,6 +583,37 @@ $('area').addEventListener('input',e=>{st.area=+e.target.value;update()});
 $('front').addEventListener('input',e=>{st.front=+e.target.value;update()});
 $('seats').addEventListener('input',e=>{st.seats=+e.target.value;update()});
 $('useSug').addEventListener('click',()=>{st.seats=null;update()});
+function printSheet(){
+  const nm=(Lst,v)=>Lst.find(x=>x[0]===v)[1];
+  $('pDate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('pIn').textContent=`Unit ${st.area} m², frontage ${st.front.toFixed(1)} m, depth ${R.g.D.toFixed(1)} m. Seats ${R.seats} of ${R.M} requested. Style: ${nm(STYLES,st.style)}. Finish level: ${nm(FIN,st.finish)}. Kitchen: ${nm(KIT,st.kitchen)}.`;
+  $('pPlan').innerHTML=planSVG(430,540,'hatchP');
+  $('pRng').textContent=`QAR ${nf(B.tot*.88)} to ${nf(B.tot*1.12)}`;
+  $('pTot').textContent=`BOQ total ${qar(B.tot)} including 6% design and approvals. Range plus or minus 12%.`;
+  const qf=(q,u)=>['no.','point','lump sum','seats'].includes(u)?nf(q):q.toFixed(1);
+  let rows=B.rows;
+  if(rows.length>22){const ff=rows.filter(r=>['t2','t4','chair','stool'].includes(r.id));
+    if(ff.length>1)rows=rows.filter(r=>!ff.includes(r)).concat([{gr:'ffe',id:'ffeM',item:'Tables, chairs and stools',q:R.seats,u:'seats',amt:ff.reduce((a,r)=>a+r.amt,0)}])}
+  $('pBoq').innerHTML='<thead><tr><th>Item</th><th class="n">Qty</th><th>Unit</th><th class="n">Amount</th></tr></thead><tbody>'+
+    GROUPS.filter(x=>x[0]!=='des').map(([id,n])=>{const rs=rows.filter(r=>r.gr===id);if(!rs.length)return'';return `<tr class="g"><td colspan="4">${esc(n)}</td></tr>`+rs.map(r=>`<tr><td>${esc(r.item)}</td><td class="n">${qf(r.q,r.u)}</td><td>${r.u}</td><td class="n">${nf(r.amt)}</td></tr>`).join('')}).join('')+
+    `<tr class="g"><td colspan="4">Design and approvals</td></tr><tr><td>6% of the items above</td><td class="n">6</td><td>%</td><td class="n">${nf(B.des)}</td></tr></tbody><tfoot><tr><td colspan="3">Total</td><td class="n">${nf(B.tot)}</td></tr></tfoot>`;
+  $('pChk').innerHTML=(R.flags||[]).map(([s2,t,d])=>`<li><b>${WORD[s2]}:</b> ${esc(t)}. <span>${esc(d)}</span></li>`).join('');
+  $('pFin').innerHTML=ELS.map(([e,name,u])=>{const o=OPT[st.style][e][st.pick[e]];return `<li><b>${name}:</b> ${esc(o[0])}, QAR ${nf(o[1])} / ${u}</li>`}).join('');
+  const im=$('pImg');if(!im.src.endsWith(IMG[st.style][0]))im.src=IMG[st.style][0];im.alt=IMG[st.style][1];
+  $('pUrl').textContent=scenURL();
+}
+$('shareB').addEventListener('click',async()=>{
+  const url=scenURL();try{history.replaceState(history.state,'',url)}catch(e){}
+  const text=`Café fit-out concept: QAR ${k0(B.tot*.88)} to ${k0(B.tot*1.12)}, ${R.seats} seats, ${st.area} m² (sample rates).`;
+  if(navigator.share){try{await navigator.share({title:'Café fit-out estimate',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);$('shareBox').hidden=true;toast('Link copied');return}catch(e){}
+  const bx=$('shareBox'),inp=$('shareUrl');inp.value=url;bx.hidden=false;try{inp.focus();inp.select()}catch(e){}
+});
+let oldTitle=null;
+const setPT=()=>{if(oldTitle==null){oldTitle=document.title;try{printSheet()}catch(e){}document.title=`Cafe-estimate-${st.area}m2-${R.M}-seats`}};
+const restoreT=()=>{if(oldTitle!=null){document.title=oldTitle;oldTitle=null}};
+addEventListener('beforeprint',setPT);addEventListener('afterprint',restoreT);
+$('pdfB').addEventListener('click',()=>{setPT();try{window.print()}catch(e){}setTimeout(restoreT,1000)});
 const ro=new ResizeObserver(()=>{if(R&&Math.abs(fig.clientWidth-lastW)>1)drawPlan()});
 ro.observe(fig);
 update();
